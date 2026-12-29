@@ -1,7 +1,7 @@
 # Magnetizer
 
-![ci](https://github.com/IvanSolomakhin/magnetizer/workflows/ci/badge.svg)
-[![Coverage Status](https://coveralls.io/repos/github/IvanSolomakhin/magnetizer/badge.svg)](https://coveralls.io/github/IvanSolomakhin/magnetizer)
+[![ci](https://github.com/isolomak/magnetizer/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/isolomak/magnetizer/actions/workflows/ci.yml)
+[![Coverage Status](https://coveralls.io/repos/github/isolomak/magnetizer/badge.svg?branch=master)](https://coveralls.io/github/isolomak/magnetizer?branch=master)
 [![npm version](https://img.shields.io/npm/v/magnetizer)](https://npmjs.org/package/magnetizer)
 [![NPM Downloads](https://img.shields.io/npm/dt/magnetizer)](https://npmjs.org/package/magnetizer)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
@@ -104,6 +104,7 @@ console.log(result);
 // {
 //   displayName: null,
 //   length: null,
+//   manifest: null,
 //   infoHashes: ['urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a'],
 //   infoHashData: [{
 //     type: 'btih',
@@ -114,7 +115,6 @@ console.log(result);
 //   acceptableSources: [],
 //   sources: [],
 //   keywords: [],
-//   manifest: null,
 //   trackers: []
 // }
 
@@ -162,10 +162,20 @@ console.log(result.infoHashes);
 // ]
 ```
 
+**Plus signs in names and keywords:**
+
+```typescript
+// A raw '+' is a space in dn and a separator in kt; '%2B' is a literal plus in both
+const result = decode('magnet:?dn=Learning+C%2B%2B&kt=C%2B%2B+programming');
+
+console.log(result.displayName);  // 'Learning C++'
+console.log(result.keywords);     // ['C++', 'programming']
+```
+
 **Handling invalid input:**
 
 ```typescript
-// Empty or invalid strings return default empty object
+// Strings that don't start with 'magnet:?' return default empty object
 const result = decode('');
 console.log(result.infoHashes);  // []
 
@@ -290,7 +300,7 @@ encode({ infoHashes: ['urn:ed2k:31d6cfe0d16ae931b73c59d7e0c089c0'] });
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `type` | `string` | Hash type identifier (`btih`, `btmh`, `sha1`, `md5`, `ed2k`) |
+| `type` | `string` | Hash type identifier (`btih`, `btmh`, `sha1`, `md5`, `ed2k`, `tree:tiger`) |
 | `value` | `string` | Raw hexadecimal hash value (lowercase) |
 | `urn` | `string` | Complete URN string (e.g., `urn:btih:c12fe1c0...`) |
 
@@ -304,6 +314,7 @@ encode({ infoHashes: ['urn:ed2k:31d6cfe0d16ae931b73c59d7e0c089c0'] });
 | **SHA-1** | `urn:sha1:` | 40 chars | Yes (32 chars) | Generic SHA-1 file hash |
 | **MD5** | `urn:md5:` | 32 chars | No | MD5 file hash |
 | **eDonkey 2000** | `urn:ed2k:` | 32 chars | No | eDonkey/eMule network hash |
+| **Tiger Tree Hash** | `urn:tree:tiger:` | 48 chars | Yes (39 chars) | Tiger tree (TTH) file hash |
 
 ### Hash Format Examples
 
@@ -314,6 +325,8 @@ BitTorrent v2:          urn:btmh:1220caf1e1c30e81cb361b9ee167c4aa411dfc88b7eb23e
 SHA-1:                  urn:sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709
 MD5:                    urn:md5:d41d8cd98f00b204e9800998ecf8427e
 eDonkey 2000:           urn:ed2k:31d6cfe0d16ae931b73c59d7e0c089c0
+Tiger Tree (hex):       urn:tree:tiger:5d9ed00a030e638bdb753a6a24fb900e5a63b8e73e6c25b6
+Tiger Tree (base32):    urn:tree:tiger:LWPNACQDBZRYXW3VHJVCJ64QBZNGHOHHHZWCLNQ
 ```
 
 ---
@@ -426,6 +439,8 @@ console.log(decode(reencoded));
 
 ## Development
 
+Working on the library requires Node.js ^20.19, ^22.13 or >=24.
+
 ```bash
 # Clone the repository
 git clone https://github.com/isolomak/magnetizer.git
@@ -437,7 +452,7 @@ npm install
 # Build (compiles to lib/)
 npm run build
 
-# Run tests (100% coverage required)
+# Run linting and tests (100% coverage required)
 npm test
 
 # Run linting
