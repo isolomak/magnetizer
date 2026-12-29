@@ -1,4 +1,4 @@
-import { IMagnetURI, MAGNET_PARAMETER } from '../types';
+import { IMagnetURI, MAGNET_PARAMETER } from '../types.js';
 
 /**
  * Encoder class for building magnet URI strings from structured data.

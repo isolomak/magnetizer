@@ -1,4 +1,4 @@
-import { MAGNET_INFO_HASH_TYPE } from '../types';
+import { MAGNET_INFO_HASH_TYPE } from '../types.js';
 
 /**
  * Hash type configuration defining valid lengths for each hash type
