@@ -23,3 +23,8 @@ jobs:
 
       - name: test
         run: npm test
+
+      - name: check built package loads as ESM and CommonJS
+        run: |
+          node --input-type=module -e "import { decode } from 'magnetizer'; if (decode('magnet:?dn=ok').displayName !== 'ok') process.exit(1)"
+          node --input-type=commonjs -e "const { decode } = require('magnetizer'); if (decode('magnet:?dn=ok').displayName !== 'ok') process.exit(1)"
