@@ -182,6 +182,11 @@ console.log(result.infoHashes);  // []
 const result2 = decode('magnet:?xt=urn:btih:invalid');
 console.log(result2.infoHashes);  // []
 
+// Parameters with malformed percent-encoding are ignored
+const malformed = decode('magnet:?dn=100%&tr=udp%3A%2F%2Ftracker.example.com%3A80');
+console.log(malformed.displayName);  // null
+console.log(malformed.trackers);     // ['udp://tracker.example.com:80']
+
 // Non-URN format is ignored
 const result3 = decode('magnet:?xt=btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a');
 console.log(result3.infoHashes);  // [] (missing 'urn:' prefix)
