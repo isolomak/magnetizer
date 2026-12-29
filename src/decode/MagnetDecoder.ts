@@ -1,6 +1,6 @@
-import { IMagnetURI, MAGNET_PARAMETER, MAGNET_INFO_HASH_TYPE, IInfoHashData } from '../types';
-import { base32DecodeToHex } from '../utils/base32';
-import { isSupportedHashType, getHashTypeConfig } from '../utils/hashValidator';
+import { IMagnetURI, MAGNET_PARAMETER, MAGNET_INFO_HASH_TYPE, IInfoHashData } from '../types.js';
+import { base32DecodeToHex } from '../utils/base32.js';
+import { isSupportedHashType, getHashTypeConfig } from '../utils/hashValidator.js';
 
 /**
  * Internal interface used during the decoding process.
