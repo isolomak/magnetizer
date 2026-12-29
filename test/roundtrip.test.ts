@@ -3,6 +3,18 @@ import { decode, encode } from '../src';
 
 describe('Round-trip tests', () => {
 
+	test('should preserve literal plus signs in names and keywords', () => {
+		const data = {
+			displayName: 'C++ Primer',
+			infoHashes: ['c12fe1c06bba254a9dc9f519b335aa7c1367a88a'],
+			keywords: ['c++', 'book', 'A+B'],
+		};
+		const decoded = decode(encode(data));
+
+		assert.strictEqual(decoded.displayName, data.displayName);
+		assert.deepStrictEqual(decoded.keywords, data.keywords);
+	});
+
 	test('should preserve simple magnet link', () => {
 		const original = 'magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a&dn=test';
 		const decoded = decode(original);
