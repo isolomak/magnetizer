@@ -13,6 +13,20 @@ describe('Decoding tests', () => {
 		assert.strictEqual(decoded.displayName, 'C++ Primer %2B');
 	});
 
+	test('should skip parameters with malformed percent-encoding', () => {
+		for (const key of [ 'dn', 'tr', 'kt', 'ws', 'as', 'xs', 'mt' ]) {
+			const decoded = decode(`magnet:?${key}=100%&xl=5`);
+			assert.deepStrictEqual(decoded, { ...decode('magnet:?'), length: 5 }, key);
+		}
+	});
+
+	test('should keep valid parameters next to a malformed one', () => {
+		const decoded = decode('magnet:?dn=good&dn=100%&kt=ok+50%&tr=udp%3A%2F%2Fa&tr=%E0%A4%A');
+		assert.strictEqual(decoded.displayName, 'good');
+		assert.deepStrictEqual(decoded.keywords, []);
+		assert.deepStrictEqual(decoded.trackers, [ 'udp://a' ]);
+	});
+
 	describe('Validation tests', () => {
 
 		const defaultMagnetUriObject = {

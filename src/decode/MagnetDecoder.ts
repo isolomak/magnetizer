@@ -46,7 +46,7 @@ interface IMagnetDecodeURI {
  * - mt (manifest topic): Metafile URL
  *
  * @remarks
- * - Invalid or unrecognized parameters are silently ignored
+ * - Invalid or unrecognized parameters are silently ignored, including malformed percent-encoding
  * - If the input doesn't start with 'magnet:?', an empty result is returned
  * - Base32 info hashes (32 chars) are automatically converted to hex (40 chars)
  * - All string values are URL-decoded using decodeURIComponent
@@ -117,7 +117,12 @@ export default class MagnetDecoder {
 		const parametersList = magnetURI.replace('magnet:?', '').split('&');
 
 		for (const parameter of parametersList) {
-			this._decodeParameter(parameter);
+			try {
+				this._decodeParameter(parameter);
+			}
+			catch {
+				// decodeURIComponent throws on malformed escapes such as '100%'. Skip only that parameter.
+			}
 		}
 
 		return this._getResult();
