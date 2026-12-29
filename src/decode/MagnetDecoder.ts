@@ -166,15 +166,15 @@ export default class MagnetDecoder {
 	/**
 	 * Parses and stores the display name (dn) parameter.
 	 *
-	 * @description URL-decodes the value, replaces '+' characters with spaces
-	 * (common encoding for spaces in URLs), and trims whitespace. If the
+	 * @description Replaces raw '+' characters with spaces before URL-decoding
+	 * so encoded plus signs remain literal, then trims whitespace. If the
 	 * resulting string is non-empty, it's stored as the display name.
 	 *
 	 * @remarks Multiple dn parameters in the URI will result in only the
 	 * last non-empty value being kept.
 	 */
 	private _addDisplayName(file: string): void {
-		const displayName = decodeURIComponent(file).replace(/\+/g, ' ').trim();
+		const displayName = decodeURIComponent(file.replace(/\+/g, ' ')).trim();
 		if (displayName) {
 			this._decodedMagnetURI.displayName = displayName;
 		}
@@ -276,15 +276,15 @@ export default class MagnetDecoder {
 	/**
 	 * Parses and stores keywords (kt) parameter.
 	 *
-	 * @description URL-decodes the keywords string and splits on '+' characters
-	 * to extract individual keywords. Each keyword is added to the keywords set.
+	 * @description Splits on raw '+' characters before URL-decoding each
+	 * keyword so encoded plus signs remain part of the keyword.
 	 *
 	 * @remarks Keywords in magnet URIs are '+'-separated within a single kt parameter,
 	 * unlike other array parameters which use multiple separate parameters.
 	 * Duplicate keywords are automatically deduplicated.
 	 */
 	private _addKeywords(keywords: string): void {
-		const decodedKeywords = decodeURIComponent(keywords).split('+');
+		const decodedKeywords = keywords.split('+').map(decodeURIComponent);
 
 		for (const keyword of decodedKeywords) {
 			this._decodedMagnetURI.keywords.add(keyword);
