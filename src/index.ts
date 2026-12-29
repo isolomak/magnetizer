@@ -7,11 +7,11 @@
  * @see {@link https://en.wikipedia.org/wiki/Magnet_URI_scheme} for magnet URI specification
  */
 
-import MagnetDecoder from './decode/MagnetDecoder';
-import MagnetEncoder from './encode/MagnetEncoder';
-import { IMagnetURI } from './types';
+import MagnetDecoder from './decode/MagnetDecoder.js';
+import MagnetEncoder from './encode/MagnetEncoder.js';
+import { IMagnetURI } from './types.js';
 
-export * from './types';
+export * from './types.js';
 export { decode, encode };
 
 /**
