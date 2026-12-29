@@ -1,7 +1,6 @@
 # Magnetizer
 
 [![ci](https://github.com/isolomak/magnetizer/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/isolomak/magnetizer/actions/workflows/ci.yml)
-[![Coverage Status](https://coveralls.io/repos/github/isolomak/magnetizer/badge.svg?branch=master)](https://coveralls.io/github/isolomak/magnetizer?branch=master)
 [![npm version](https://img.shields.io/npm/v/magnetizer)](https://npmjs.org/package/magnetizer)
 [![NPM Downloads](https://img.shields.io/npm/dt/magnetizer)](https://npmjs.org/package/magnetizer)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
