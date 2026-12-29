@@ -4,7 +4,11 @@
     "esModuleInterop": true,
     "target": "ES2020",
     "noImplicitAny": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "types": [
+      "jest",
+      "node"
+    ],
     "allowJs": false,
     "removeComments": false,
     "preserveConstEnums": true,
