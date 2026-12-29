@@ -3,6 +3,16 @@ import { decode } from '../src';
 
 describe('Decoding tests', () => {
 
+	test('should split raw plus separators before decoding keywords', () => {
+		const decoded = decode('magnet:?kt=c%2B%2b+two%20words+%252B');
+		assert.deepStrictEqual(decoded.keywords, ['c++', 'two words', '%2B']);
+	});
+
+	test('should turn only raw plus signs into display name spaces', () => {
+		const decoded = decode('magnet:?dn=C%2B%2b+Primer%20%252B');
+		assert.strictEqual(decoded.displayName, 'C++ Primer %2B');
+	});
+
 	describe('Validation tests', () => {
 
 		const defaultMagnetUriObject = {
