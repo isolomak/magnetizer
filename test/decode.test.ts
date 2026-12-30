@@ -27,6 +27,31 @@ describe('Decoding tests', () => {
 		assert.deepStrictEqual(decoded.trackers, [ 'udp://a' ]);
 	});
 
+	test('should keep unescaped equals signs in parameter values', () => {
+		const url = 'http://tracker.example/announce?passkey=abc==';
+		const decoded = decode(`magnet:?dn=a=b&kt=c=d+e&tr=${url}&ws=${url}&as=${url}&xs=${url}&mt=${url}`);
+		assert.deepStrictEqual(decoded, {
+			...decode('magnet:?'),
+			displayName: 'a=b',
+			keywords: [ 'c=d', 'e' ],
+			trackers: [ url ],
+			webSeeds: [ url ],
+			acceptableSources: [ url ],
+			sources: [ url ],
+			manifest: url,
+		});
+	});
+
+	test('should decode escaped and unescaped equals signs identically', () => {
+		assert.deepStrictEqual(decode('magnet:?dn=a=b&tr=udp://a?b=c'), decode('magnet:?dn=a%3Db&tr=udp%3A%2F%2Fa%3Fb%3Dc'));
+	});
+
+	test('should skip parameters without a key or a value', () => {
+		for (const parameter of [ 'dn', 'dnx', 'dn=', '=dn', '=', '==', 'tr', 'tr=' ]) {
+			assert.deepStrictEqual(decode(`magnet:?${parameter}`), decode('magnet:?'), parameter);
+		}
+	});
+
 	describe('Validation tests', () => {
 
 		const defaultMagnetUriObject = {

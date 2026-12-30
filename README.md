@@ -171,6 +171,14 @@ console.log(result.displayName);  // 'Learning C++'
 console.log(result.keywords);     // ['C++', 'programming']
 ```
 
+**Unescaped `=` in values:**
+
+```typescript
+// Only the first '=' separates the key from the value
+const result = decode('magnet:?tr=http://tracker.example.com/announce?passkey=abc');
+console.log(result.trackers);  // ['http://tracker.example.com/announce?passkey=abc']
+```
+
 **Handling invalid input:**
 
 ```typescript
