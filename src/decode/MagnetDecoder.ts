@@ -88,7 +88,7 @@ export default class MagnetDecoder {
 	 * The decoding process:
 	 * 1. Validates the URI starts with 'magnet:?'
 	 * 2. Splits the query string by '&' to get individual parameters
-	 * 3. Parses each parameter by splitting on '=' into key-value pairs
+	 * 3. Parses each parameter by splitting on the first '=' into a key-value pair
 	 * 4. Routes each parameter to the appropriate handler based on key
 	 * 5. Converts internal Sets to Arrays for the final result
 	 *
@@ -131,14 +131,21 @@ export default class MagnetDecoder {
 	/**
 	 * Routes a single parameter to its appropriate handler based on the parameter key.
 	 *
-	 * @description Splits the parameter string on '=' to extract key and value,
+	 * @description Splits the parameter string on the first '=' to extract key and value,
 	 * then dispatches to the appropriate private method based on the recognized
 	 * magnet parameter type. Unrecognized parameters are silently ignored.
 	 *
 	 * @remarks Parameters without a key or value (malformed) are skipped.
 	 */
 	private _decodeParameter(param: string): void {
-		const [ key, value ] = param.split('=');
+		const separatorIndex = param.indexOf('=');
+
+		if (separatorIndex === -1) {
+			return;
+		}
+
+		const key = param.slice(0, separatorIndex);
+		const value = param.slice(separatorIndex + 1);
 
 		if (!key || !value) {
 			return;
